@@ -80,8 +80,9 @@ export async function PATCH(
       if (session.type === "OPEN") {
         session.sessionPrice = (durationMinutes / 60) * session.pricePerHour;
       } else if (session.type === "MATCH") {
-        session.matchCount = matchCount || 1;
-        session.sessionPrice = session.matchCount * (session.matchPrice || 20);
+        const finalMatchCount = matchCount || 1;
+        session.matchCount = finalMatchCount;
+        session.sessionPrice = finalMatchCount * (session.matchPrice || 20);
       }
 
       // Apply discount
