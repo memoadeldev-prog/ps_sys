@@ -1,0 +1,30 @@
+import { NextResponse } from "next/server";
+import dbConnect from "@/lib/db";
+import Customer from "@/models/Customer";
+
+export async function GET(request: Request) {
+  try {
+    await dbConnect();
+    const { searchParams } = new URL(request.url);
+    const q = searchParams.get("q");
+    const query = q
+      ? { $or: [{ name: { $regex: q, $options: "i" } }, { phone: { $regex: q } }] }
+      : {};
+    const customers = await Customer.find(query).sort({ createdAt: -1 }).limit(50);
+    return NextResponse.json(customers);
+  } catch {
+    return NextResponse.json({ error: "فشل في جلب العملاء" }, { status: 500 });
+  }
+}
+
+export async function POST(request: Request) {
+  try {
+    await dbConnect();
+    const body = await request.json();
+    const customer = await Customer.create(body);
+    return NextResponse.json(customer, { status: 201 });
+  } catch (err: unknown) {
+    const msg = err instanceof Error ? err.message : "فشل في إضافة العميل";
+    return NextResponse.json({ error: msg }, { status: 500 });
+  }
+}

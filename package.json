@@ -1,0 +1,63 @@
+{
+  "name": "ps",
+  "version": "0.1.0",
+  "main": "main.js",
+  "scripts": {
+    "dev": "node server.js",
+    "build": "next build --webpack",
+    "start": "node server.js",
+    "lint": "eslint",
+    "electron:dev": "concurrently \"node server.js\" \"wait-on http://localhost:3000 && electron .\"",
+    "electron:build": "next build --webpack && electron-builder"
+  },
+  "build": {
+    "appId": "com.pscafe.app",
+    "productName": "PS Cafe Manager",
+    "asar": false,
+    "directories": {
+      "output": "E:/ps_dist"
+    },
+    "win": {
+      "target": "nsis"
+    },
+    "files": [
+      "**/*",
+      ".next_build/**/*"
+    ]
+  },
+  "dependencies": {
+    "@ducanh2912/next-pwa": "^10.2.9",
+    "bcryptjs": "^3.0.3",
+    "clsx": "^2.1.1",
+    "date-fns": "^4.4.0",
+    "lucide-react": "^1.23.0",
+    "mongoose": "^9.7.4",
+    "next": "16.2.10",
+    "next-auth": "^5.0.0-beta.31",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "react-to-print": "^3.3.0",
+    "recharts": "^3.9.2",
+    "socket.io": "^4.8.3",
+    "socket.io-client": "^4.8.3",
+    "tailwind-merge": "^3.6.0",
+    "xlsx": "^0.18.5",
+    "zustand": "^5.0.14"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/bcryptjs": "^2.4.6",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "concurrently": "^10.0.3",
+    "electron": "^43.1.0",
+    "electron-builder": "^26.15.3",
+    "eslint": "^9",
+    "eslint-config-next": "16.2.10",
+    "png-to-ico": "^3.0.2",
+    "tailwindcss": "^4",
+    "typescript": "^5",
+    "wait-on": "^9.0.10"
+  }
+}
