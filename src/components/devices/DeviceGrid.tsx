@@ -14,6 +14,7 @@ interface Device {
   status: "AVAILABLE" | "BUSY" | "MAINTENANCE";
   pricePerHour: number;
   halfHourPrice: number;
+  matchPrice: number;
 }
 
 interface ActiveSession {

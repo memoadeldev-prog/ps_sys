@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PS Cafe Manager 🎮
 
-## Getting Started
+نظام متكامل لإدارة محلات البلايستيشن والكافيهات، تم تطويره لتسهيل العمليات اليومية وضمان دقة الحسابات، بأسلوب عصري وتجربة مستخدم ممتازة عبر الهاتف وأجهزة سطح المكتب.
 
-First, run the development server:
+## الميزات الأساسية ✨
 
+- **إدارة الأجهزة (Devices Management):** إمكانية التحكم في أجهزة الـ PS4 والـ PS5، وتحديد حالة كل جهاز (متاح، مشغول، صيانة).
+- **أنظمة المحاسبة المتعددة:**
+  - وقت مفتوح (Open Time)
+  - بالساعة (Hourly)
+  - بنصف الساعة (Half-hour)
+  - بالماتش (Matches)
+- **طلبات الكافيه (Cafe Orders):** نظام متكامل لإضافة المشروبات والسناكس وغيرها مباشرة إلى فاتورة الجهاز النشط.
+- **إدارة الصلاحيات:** أدوار للمستخدمين (مدير، كاشير) لحماية النظام وإدارة الفواتير بشكل صحيح.
+- **التوافق التام مع الهاتف (Mobile-First):** واجهة مستخدم متجاوبة (Responsive) بالكامل وسهلة الاستخدام على جميع الشاشات.
+
+## التقنيات المستخدمة 🛠️
+
+- **Next.js (App Router):** بناء الواجهات وتوجيه الصفحات.
+- **React & TypeScript:** لكتابة كود قوي، خالي من الأخطاء، وسهل الصيانة.
+- **Tailwind CSS:** تصميم الواجهة والأنيميشن ووضع الألوان.
+- **MongoDB (Mongoose):** قاعدة بيانات سريعة ومرنة لتخزين معلومات الجلسات والعملاء.
+- **Next-Auth:** لتسجيل الدخول وإدارة جلسات المستخدمين بصلاحياتهم.
+
+## البدء بالاستخدام 🚀
+
+قم بتثبيت الحزم المطلوبة:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+ثم قم بإنشاء ملف `.env` ووضع المتغيرات الأساسية (مثل `MONGODB_URI` و `NEXTAUTH_SECRET`).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+أخيراً، قم بتشغيل خادم التطوير:
+```bash
+npm run dev
+```
+افتح [http://localhost:3000](http://localhost:3000) واستمتع بإدارة الكافيه الخاص بك.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## المساهمة والتطوير 🤝
+هذا النظام قابل للتوسع. إذا أردت إضافة ميزات مثل الطباعة الحرارية المباشرة (Thermal Printing) أو إحصائيات مالية متقدمة، يمكنك تعديل الواجهات داخل `src/components/` والواجهات الخلفية عبر مجلد `src/app/api/`.

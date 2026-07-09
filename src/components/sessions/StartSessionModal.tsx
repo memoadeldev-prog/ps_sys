@@ -10,6 +10,7 @@ interface Device {
   type: string;
   pricePerHour: number;
   halfHourPrice: number;
+  matchPrice: number;
 }
 
 interface StartSessionModalProps {
@@ -18,7 +19,7 @@ interface StartSessionModalProps {
   onSuccess: () => void;
 }
 
-type SessionType = "HOURLY" | "HALF_HOUR" | "OPEN";
+type SessionType = "HOURLY" | "HALF_HOUR" | "OPEN" | "MATCH";
 
 export default function StartSessionModal({ device, onClose, onSuccess }: StartSessionModalProps) {
   const [sessionType, setSessionType] = useState<SessionType>("HOURLY");
@@ -33,6 +34,7 @@ export default function StartSessionModal({ device, onClose, onSuccess }: StartS
     { value: "HOURLY" as SessionType, label: "ساعة", price: device.pricePerHour },
     { value: "HALF_HOUR" as SessionType, label: "نصف ساعة", price: device.halfHourPrice },
     { value: "OPEN" as SessionType, label: "وقت مفتوح", price: device.pricePerHour },
+    { value: "MATCH" as SessionType, label: "ماتش", price: device.matchPrice },
   ];
 
   const commonGames = ["FIFA 24", "PES 21", "GTA V", "Crash", "Mortal Kombat", "Tekken 8", "أخرى"];
@@ -64,6 +66,7 @@ export default function StartSessionModal({ device, onClose, onSuccess }: StartS
           type: sessionType,
           gameType,
           pricePerHour: device.pricePerHour,
+          matchPrice: device.matchPrice,
         }),
       });
       if (!res.ok) {
@@ -106,7 +109,7 @@ export default function StartSessionModal({ device, onClose, onSuccess }: StartS
           {/* Session type */}
           <div>
             <label className="block text-sm font-medium text-gray-400 mb-2">نوع الجلسة</label>
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
               {sessionTypes.map((type) => (
                 <button
                   key={type.value}
@@ -139,7 +142,7 @@ export default function StartSessionModal({ device, onClose, onSuccess }: StartS
               className="w-full bg-white/5 border border-white/10 rounded-xl py-2.5 px-3 text-white focus:outline-none focus:border-purple-500 text-sm"
             >
               {commonGames.map(game => (
-                <option key={game} value={game} className="bg-gray-900">{game}</option>
+                <option key={game} value={game} className="bg-gray-900 text-white">{game}</option>
               ))}
             </select>
           </div>
@@ -182,7 +185,7 @@ export default function StartSessionModal({ device, onClose, onSuccess }: StartS
             <div className="flex items-center justify-between text-sm">
               <span className="text-gray-400">السعر المتوقع</span>
               <span className="text-white font-bold text-lg">
-                {sessionType === "OPEN" ? "حسب الوقت" : formatCurrency(
+                {sessionType === "OPEN" || sessionType === "MATCH" ? "حسب الاستخدام" : formatCurrency(
                   sessionType === "HOURLY" ? device.pricePerHour : device.halfHourPrice
                 )}
               </span>

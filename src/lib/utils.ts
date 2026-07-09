@@ -39,9 +39,11 @@ export function getElapsedMinutes(startTime: Date | string): number {
 }
 
 export function calculateSessionPrice(
-  type: "HOURLY" | "HALF_HOUR" | "OPEN",
+  type: "HOURLY" | "HALF_HOUR" | "OPEN" | "MATCH" | "CAFE",
   pricePerHour: number,
-  elapsedMinutes?: number
+  elapsedMinutes?: number,
+  matchPrice?: number,
+  matchCount?: number
 ): number {
   switch (type) {
     case "HOURLY":
@@ -51,6 +53,11 @@ export function calculateSessionPrice(
     case "OPEN":
       if (!elapsedMinutes) return 0;
       return (elapsedMinutes / 60) * pricePerHour;
+    case "MATCH":
+      if (!matchPrice || !matchCount) return 0;
+      return matchPrice * matchCount;
+    case "CAFE":
+      return 0;
     default:
       return 0;
   }

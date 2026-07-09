@@ -14,11 +14,13 @@ export interface ISession extends Document {
   deviceType?: "PS4" | "PS5";
   customer?: mongoose.Types.ObjectId;
   customerName?: string;
-  type: "HOURLY" | "HALF_HOUR" | "OPEN" | "CAFE";
+  type: "HOURLY" | "HALF_HOUR" | "OPEN" | "CAFE" | "MATCH";
   gameType?: string;
   startTime: Date;
   endTime?: Date;
   durationMinutes?: number;
+  matchCount?: number;
+  matchPrice?: number;
   pricePerHour: number;
   sessionPrice: number;
   discount: number;
@@ -50,13 +52,15 @@ const SessionSchema = new Schema<ISession>(
     customerName: { type: String },
     type: {
       type: String,
-      enum: ["HOURLY", "HALF_HOUR", "OPEN", "CAFE"],
+      enum: ["HOURLY", "HALF_HOUR", "OPEN", "CAFE", "MATCH"],
       required: true,
     },
     gameType: { type: String },
     startTime: { type: Date, required: true, default: Date.now },
     endTime: { type: Date },
     durationMinutes: { type: Number },
+    matchCount: { type: Number },
+    matchPrice: { type: Number, default: 0 },
     pricePerHour: { type: Number, default: 0 },
     sessionPrice: { type: Number, default: 0 },
     discount: { type: Number, default: 0 },

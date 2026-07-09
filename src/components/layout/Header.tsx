@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { useSession } from "next-auth/react";
-import { Bell, UserCircle } from "lucide-react";
+import { Bell, UserCircle, Menu } from "lucide-react";
+import { useSidebar } from "./SidebarContext";
 
 interface HeaderProps {
   title: string;
@@ -11,6 +12,7 @@ interface HeaderProps {
 export default function Header({ title }: HeaderProps) {
   const { data: session } = useSession();
   const [showNotifications, setShowNotifications] = useState(false);
+  const { setMobileOpen } = useSidebar();
 
   const roleLabel: Record<string, string> = {
     ADMIN: "مدير النظام",
@@ -20,10 +22,18 @@ export default function Header({ title }: HeaderProps) {
 
   return (
     <header
-      className="h-16 flex items-center justify-between px-6 border-b border-white/5 no-print relative z-[100]"
+      className="h-16 flex items-center justify-between px-4 sm:px-6 border-b border-white/5 no-print relative z-30"
       style={{ background: "rgba(19, 19, 31, 0.9)", backdropFilter: "blur(10px)" }}
     >
-      <h2 className="text-xl font-bold text-white">{title}</h2>
+      <div className="flex items-center gap-3">
+        <button
+          onClick={() => setMobileOpen(true)}
+          className="lg:hidden p-2 -mr-2 rounded-lg text-gray-400 hover:text-white hover:bg-white/5 transition-all"
+        >
+          <Menu size={24} />
+        </button>
+        <h2 className="text-lg sm:text-xl font-bold text-white">{title}</h2>
+      </div>
 
       <div className="flex items-center gap-3">
         {/* Notification bell */}

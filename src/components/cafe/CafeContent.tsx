@@ -306,7 +306,7 @@ export default function CafeContent() {
             <div>
               <label className="text-gray-400 text-xs mb-1 block">الفئة</label>
               <select value={productForm.category} onChange={e => setProductForm({ ...productForm, category: e.target.value })} required className="w-full bg-white/5 border border-white/10 rounded-xl py-2.5 px-3 text-white focus:outline-none focus:border-purple-500">
-                {categories.map(c => <option key={c._id} value={c.name}>{c.name}</option>)}
+                {categories.map(c => <option className="bg-gray-900 text-white" key={c._id} value={c.name}>{c.name}</option>)}
               </select>
             </div>
             <div>
@@ -486,8 +486,8 @@ export default function CafeContent() {
                         onChange={(e) => setInvoiceDiscountType(e.target.value as "PERCENTAGE" | "FIXED")}
                         className="bg-white/5 border border-white/10 rounded-xl py-2 px-2 text-gray-300 text-sm focus:outline-none focus:border-green-500"
                       >
-                        <option value="FIXED">ج.م</option>
-                        <option value="PERCENTAGE">%</option>
+                        <option className="bg-gray-900 text-white" value="FIXED">ج.م</option>
+                        <option className="bg-gray-900 text-white" value="PERCENTAGE">%</option>
                       </select>
                     </div>
 

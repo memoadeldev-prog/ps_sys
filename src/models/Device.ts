@@ -6,6 +6,7 @@ export interface IDevice extends Document {
   status: "AVAILABLE" | "BUSY" | "MAINTENANCE";
   pricePerHour: number;
   halfHourPrice: number;
+  matchPrice: number;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -21,6 +22,7 @@ const DeviceSchema = new Schema<IDevice>(
     },
     pricePerHour: { type: Number, required: true },
     halfHourPrice: { type: Number, required: true },
+    matchPrice: { type: Number, required: true, default: 20 },
   },
   { timestamps: true }
 );

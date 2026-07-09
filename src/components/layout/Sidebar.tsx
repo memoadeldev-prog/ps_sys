@@ -134,38 +134,31 @@ export default function Sidebar() {
       </aside>
 
       {/* Mobile overlay */}
-      {mobileOpen && (
-        <div
-          className="lg:hidden fixed inset-0 bg-black/60 z-40 backdrop-blur-sm"
-          onClick={() => setMobileOpen(false)}
-        />
-      )}
+      <div
+        className={cn(
+          "lg:hidden fixed inset-0 bg-black/60 backdrop-blur-sm transition-opacity duration-300 no-print",
+          mobileOpen ? "opacity-100 z-40" : "opacity-0 pointer-events-none -z-10"
+        )}
+        onClick={() => setMobileOpen(false)}
+      />
 
       {/* Mobile Sidebar */}
       <aside
         className={cn(
-          "lg:hidden fixed right-0 top-0 h-full w-64 border-l border-white/5 transition-transform duration-300 z-50 no-print",
+          "lg:hidden fixed right-0 top-0 h-full w-72 border-l border-white/5 transition-transform duration-300 ease-in-out z-50 no-print",
           mobileOpen ? "translate-x-0" : "translate-x-full"
         )}
         style={{ background: "#13131f" }}
       >
+        {/* Close button inside mobile sidebar */}
         <button
           onClick={() => setMobileOpen(false)}
-          className="absolute left-3 top-3 p-2 rounded-lg text-gray-400 hover:text-white hover:bg-white/5"
+          className="absolute left-3 top-4 p-2 rounded-lg text-gray-400 hover:text-white hover:bg-white/5 transition-all"
         >
           <X size={20} />
         </button>
         <SidebarContent />
       </aside>
-
-      {/* Mobile menu button */}
-      <button
-        onClick={() => setMobileOpen(true)}
-        className="lg:hidden fixed top-4 right-4 z-30 p-2.5 rounded-xl bg-purple-600 text-white shadow-lg no-print"
-        style={{ boxShadow: "0 0 15px rgba(124, 58, 237, 0.5)" }}
-      >
-        <Menu size={20} />
-      </button>
     </>
   );
 }

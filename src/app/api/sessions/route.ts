@@ -30,7 +30,7 @@ export async function POST(request: Request) {
   try {
     await dbConnect();
     const body = await request.json();
-    const { deviceId, customerId, type, pricePerHour, discount, discountType, notes, gameType } = body;
+    const { deviceId, customerId, type, pricePerHour, matchPrice, discount, discountType, notes, gameType } = body;
 
     // Get device info
     const device = await Device.findById(deviceId);
@@ -41,6 +41,7 @@ export async function POST(request: Request) {
     let sessionPrice = 0;
     if (type === "HOURLY") sessionPrice = pricePerHour || device.pricePerHour;
     if (type === "HALF_HOUR") sessionPrice = (pricePerHour || device.pricePerHour) / 2;
+    // For OPEN and MATCH, sessionPrice is calculated at the end of the session.
 
     let customerName: string | undefined;
     if (customerId) {
@@ -58,6 +59,7 @@ export async function POST(request: Request) {
       gameType,
       startTime: new Date(),
       pricePerHour: pricePerHour || device.pricePerHour,
+      matchPrice: matchPrice || device.matchPrice || 20,
       sessionPrice,
       discount: discount || 0,
       discountType: discountType || "FIXED",

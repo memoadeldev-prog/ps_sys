@@ -40,6 +40,8 @@ interface SessionData {
   totalAmount: number;
   discount: number;
   discountType: string;
+  matchPrice?: number;
+  matchCount?: number;
 }
 
 interface EndSessionModalProps {
@@ -67,6 +69,7 @@ export default function EndSessionModal({ sessionId, device, onClose, onSuccess 
   const [addingProduct, setAddingProduct] = useState<string | null>(null);
   const [discount, setDiscount] = useState(0);
   const [discountType, setDiscountType] = useState<"PERCENTAGE" | "FIXED">("FIXED");
+  const [matchCount, setMatchCount] = useState(1);
   const printRef = useRef<HTMLDivElement>(null);
 
   const handlePrint = useReactToPrint({
@@ -85,6 +88,7 @@ export default function EndSessionModal({ sessionId, device, onClose, onSuccess 
     setProducts(prodData);
     setDiscount(sessData.discount || 0);
     setDiscountType(sessData.discountType || "FIXED");
+    if (sessData.matchCount) setMatchCount(sessData.matchCount);
     setLoading(false);
   }, [sessionId]);
 
@@ -117,7 +121,7 @@ export default function EndSessionModal({ sessionId, device, onClose, onSuccess 
     await fetch(`/api/sessions/${sessionId}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ action: "END" }),
+      body: JSON.stringify({ action: "END", matchCount }),
     });
     // Print receipt
     if (isAdmin && handlePrint) {
@@ -137,6 +141,8 @@ export default function EndSessionModal({ sessionId, device, onClose, onSuccess 
   const elapsedMinutes = getElapsedMinutes(session.startTime);
   const liveSessionPrice = session.type === "OPEN"
     ? (elapsedMinutes / 60) * session.pricePerHour
+    : session.type === "MATCH"
+    ? matchCount * (session.matchPrice || 20)
     : session.sessionPrice;
 
   const rawTotal = liveSessionPrice + session.orderTotal;
@@ -164,6 +170,7 @@ export default function EndSessionModal({ sessionId, device, onClose, onSuccess 
         {session.gameType && <p>اللعبة: {session.gameType}</p>}
         <p>الوقت: {formatTime(session.startTime)} - {formatTime(new Date())}</p>
         <p>المدة: {formatDuration(elapsedMinutes)}</p>
+        {session.type === "MATCH" && <p>الماتشات: {matchCount} × {formatCurrency(session.matchPrice || 20)}</p>}
         {session.customerName && <p>العميل: {session.customerName}</p>}
         <p>══════════════════════</p>
         <p>الجلسة: {formatCurrency(liveSessionPrice)}</p>
@@ -261,8 +268,21 @@ export default function EndSessionModal({ sessionId, device, onClose, onSuccess 
               <h3 className="text-white font-medium mb-3">ملخص الفاتورة</h3>
 
               <div className="p-4 rounded-2xl bg-white/3 border border-white/5 space-y-3">
+                {session.type === "MATCH" && (
+                  <div className="flex items-center gap-2 mb-3">
+                    <span className="text-gray-400 text-sm">عدد المباريات:</span>
+                    <input
+                      type="number"
+                      min={1}
+                      value={matchCount}
+                      onChange={(e) => setMatchCount(Number(e.target.value) || 1)}
+                      className="bg-white/5 border border-white/10 rounded-xl py-1.5 px-3 text-white text-sm focus:outline-none focus:border-purple-500 w-20 text-center"
+                    />
+                    <span className="text-gray-500 text-xs text-right w-full">× {formatCurrency(session.matchPrice || 20)}</span>
+                  </div>
+                )}
                 <div className="flex justify-between text-sm">
-                  <span className="text-gray-400">الجلسة ({session.type === "HOURLY" ? "ساعة" : session.type === "HALF_HOUR" ? "نصف ساعة" : "مفتوح"})</span>
+                  <span className="text-gray-400">الجلسة ({session.type === "HOURLY" ? "ساعة" : session.type === "HALF_HOUR" ? "نصف ساعة" : session.type === "MATCH" ? "ماتش" : "مفتوح"})</span>
                   <span className="text-white">{formatCurrency(liveSessionPrice)}</span>
                 </div>
                 {session.orderTotal > 0 && (
@@ -293,8 +313,8 @@ export default function EndSessionModal({ sessionId, device, onClose, onSuccess 
                     onChange={(e) => setDiscountType(e.target.value as "PERCENTAGE" | "FIXED")}
                     className="bg-white/5 border border-white/10 rounded-xl py-2 px-2 text-gray-300 text-sm focus:outline-none focus:border-purple-500"
                   >
-                    <option value="FIXED">ج.م</option>
-                    <option value="PERCENTAGE">%</option>
+                    <option className="bg-gray-900 text-white" value="FIXED">ج.م</option>
+                    <option className="bg-gray-900 text-white" value="PERCENTAGE">%</option>
                   </select>
                   <button
                     onClick={setDiscountAction}

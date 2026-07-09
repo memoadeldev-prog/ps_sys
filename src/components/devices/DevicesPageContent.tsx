@@ -12,12 +12,13 @@ interface Device {
   status: "AVAILABLE" | "BUSY" | "MAINTENANCE";
   pricePerHour: number;
   halfHourPrice: number;
+  matchPrice: number;
 }
 
 export default function DevicesPageContent() {
   const [devices, setDevices] = useState<Device[]>([]);
   const [showAdd, setShowAdd] = useState(false);
-  const [form, setForm] = useState({ number: "", type: "PS5", pricePerHour: "80", halfHourPrice: "45" });
+  const [form, setForm] = useState({ number: "", type: "PS5", pricePerHour: "80", halfHourPrice: "45", matchPrice: "20" });
   const [loading, setLoading] = useState(false);
 
   const fetchDevices = useCallback(async () => {
@@ -39,10 +40,11 @@ export default function DevicesPageContent() {
         type: form.type,
         pricePerHour: Number(form.pricePerHour),
         halfHourPrice: Number(form.halfHourPrice),
+        matchPrice: Number(form.matchPrice),
       }),
     });
     setShowAdd(false);
-    setForm({ number: "", type: "PS5", pricePerHour: "80", halfHourPrice: "45" });
+    setForm({ number: "", type: "PS5", pricePerHour: "80", halfHourPrice: "45", matchPrice: "20" });
     setLoading(false);
     fetchDevices();
   }
@@ -79,7 +81,7 @@ export default function DevicesPageContent() {
       {showAdd && (
         <div className="glass-strong rounded-2xl p-5 animate-fade-up">
           <h4 className="text-white font-medium mb-4">بيانات الجهاز الجديد</h4>
-          <form onSubmit={addDevice} className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <form onSubmit={addDevice} className="grid grid-cols-2 md:grid-cols-5 gap-4">
             <div>
               <label className="text-gray-400 text-xs mb-1 block">رقم الجهاز</label>
               <input
@@ -98,8 +100,8 @@ export default function DevicesPageContent() {
                 onChange={e => setForm({ ...form, type: e.target.value })}
                 className="w-full bg-white/5 border border-white/10 rounded-xl py-2.5 px-3 text-white focus:outline-none focus:border-purple-500"
               >
-                <option value="PS5">PS5</option>
-                <option value="PS4">PS4</option>
+                <option className="bg-gray-900 text-white" value="PS5">PS5</option>
+                <option className="bg-gray-900 text-white" value="PS4">PS4</option>
               </select>
             </div>
             <div>
@@ -122,7 +124,17 @@ export default function DevicesPageContent() {
                 className="w-full bg-white/5 border border-white/10 rounded-xl py-2.5 px-3 text-white focus:outline-none focus:border-purple-500"
               />
             </div>
-            <div className="col-span-2 md:col-span-4 flex gap-3">
+            <div>
+              <label className="text-gray-400 text-xs mb-1 block">سعر الماتش (ج.م)</label>
+              <input
+                type="number"
+                value={form.matchPrice}
+                onChange={e => setForm({ ...form, matchPrice: e.target.value })}
+                required
+                className="w-full bg-white/5 border border-white/10 rounded-xl py-2.5 px-3 text-white focus:outline-none focus:border-purple-500"
+              />
+            </div>
+            <div className="col-span-2 md:col-span-5 flex gap-3">
               <button
                 type="submit"
                 disabled={loading}
@@ -154,6 +166,7 @@ export default function DevicesPageContent() {
                 <th className="text-right py-3 px-4 font-medium">الحالة</th>
                 <th className="text-right py-3 px-4 font-medium">سعر الساعة</th>
                 <th className="text-right py-3 px-4 font-medium">نصف ساعة</th>
+                <th className="text-right py-3 px-4 font-medium">الماتش</th>
                 <th className="text-right py-3 px-4 font-medium">إجراء</th>
               </tr>
             </thead>
@@ -179,6 +192,7 @@ export default function DevicesPageContent() {
                   </td>
                   <td className="py-3 px-4 text-gray-300">{formatCurrency(device.pricePerHour)}</td>
                   <td className="py-3 px-4 text-gray-300">{formatCurrency(device.halfHourPrice)}</td>
+                  <td className="py-3 px-4 text-gray-300">{formatCurrency(device.matchPrice)}</td>
                   <td className="py-3 px-4">
                     <button
                       onClick={() => deleteDevice(device._id)}

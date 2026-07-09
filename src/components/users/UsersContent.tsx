@@ -119,9 +119,9 @@ export default function UsersContent() {
             <div>
               <label className="text-gray-400 text-xs mb-1 block">الصلاحية</label>
               <select value={form.role} onChange={e => setForm({ ...form, role: e.target.value })} className="w-full bg-white/5 border border-white/10 rounded-xl py-2 px-3 text-white focus:border-purple-500">
-                <option value="ADMIN">مدير</option>
-                <option value="CASHIER">كاشير</option>
-                <option value="EMPLOYEE">موظف</option>
+                <option className="bg-gray-900 text-white" value="ADMIN">مدير</option>
+                <option className="bg-gray-900 text-white" value="CASHIER">كاشير</option>
+                <option className="bg-gray-900 text-white" value="EMPLOYEE">موظف</option>
               </select>
             </div>
             {error && <p className="text-red-400 text-sm md:col-span-2 lg:col-span-4 bg-red-500/10 p-2 rounded-lg">{error}</p>}

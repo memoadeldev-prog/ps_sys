@@ -18,7 +18,7 @@ export async function PATCH(
     await dbConnect();
     const body = await request.json();
     const { id } = await params;
-    const { action, orderItem, discount, discountType, targetDeviceId } = body;
+    const { action, orderItem, discount, discountType, targetDeviceId, matchCount } = body;
 
     const session = await Session.findById(id);
     if (!session) return NextResponse.json({ error: "الجلسة غير موجودة" }, { status: 404 });
@@ -79,6 +79,9 @@ export async function PATCH(
       // Calculate final session price for OPEN sessions
       if (session.type === "OPEN") {
         session.sessionPrice = (durationMinutes / 60) * session.pricePerHour;
+      } else if (session.type === "MATCH") {
+        session.matchCount = matchCount || 1;
+        session.sessionPrice = session.matchCount * (session.matchPrice || 20);
       }
 
       // Apply discount
